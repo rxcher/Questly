@@ -5,9 +5,14 @@ from .models import Activity, Completion, Quest, User
 
 
 @receiver(post_save, sender=User)
-def registered(sender, instance, created, **kwargs):
+def profile_changed(sender, instance, created, update_fields, **kwargs):
     if created:
         Activity.objects.create(user=instance, subject=instance, action='Регистрация', title='Начало приключения')
+    elif update_fields and 'weekly_goal' in update_fields:
+        Activity.objects.create(user=instance, subject=instance, action='Цель изменена',
+                                title=f'Активных дней в неделю — {instance.weekly_goal}')
+    elif update_fields and 'name' in update_fields:
+        Activity.objects.create(user=instance, subject=instance, action='Профиль изменён', title=instance.name)
 
 
 @receiver(post_save, sender=Quest)

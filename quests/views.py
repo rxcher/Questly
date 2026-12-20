@@ -2,7 +2,7 @@ from django.conf import settings
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
-from django.db import connection
+from django.db import connection, transaction
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
@@ -80,6 +80,8 @@ def profile(request):
     data = request.POST if request.method == 'POST' else None
     form = ProfileForm(data, instance=request.user)
     if request.method == 'POST' and form.is_valid():
-        form.save()
+        if form.has_changed():
+            with transaction.atomic():
+                form.instance.save(update_fields=form.changed_data)
         return redirect('home')
     return render(request, 'profile.html', {'form': form})

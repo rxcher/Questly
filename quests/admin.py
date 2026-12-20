@@ -63,13 +63,13 @@ class Quests(admin.ModelAdmin):
     @admin.action(description='В архив', permissions=['change'])
     @transaction.atomic
     def archive(self, request, queryset):
-        for quest in queryset.filter(archived_at=None).select_for_update():
+        for quest in queryset.active().select_for_update():
             set_archived(quest, True)
 
     @admin.action(description='Восстановить', permissions=['change'])
     @transaction.atomic
     def restore(self, request, queryset):
-        for quest in queryset.filter(archived_at__isnull=False).select_for_update():
+        for quest in queryset.archived().select_for_update():
             set_archived(quest, False)
 
 

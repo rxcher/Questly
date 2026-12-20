@@ -245,3 +245,27 @@ def test_different_level_strategy(user):
     training = Dashboard(TrainingLevels()).build(user)['stats']
     assert normal['total'] == training['total'] == 50
     assert normal['level'] == 1 and training['level'] == 2
+
+
+def test_profile_events_ignore_login_and_unchanged_data(client, user):
+    client.force_login(user)
+    assert user.activities.count() == 1
+    client.post('/profile', {'name': user.name, 'weekly_goal': user.weekly_goal})
+    assert user.activities.count() == 1
+    client.post('/profile', {'name': user.name, 'weekly_goal': 2})
+    assert user.activities.first().action == 'Цель изменена'
+    assert user.activities.first().subject == user
+
+
+def test_archive_event_sequence(user):
+    from .services import set_archived
+
+    quest = user.quests.create(**DATA)
+    set_archived(quest, True)
+    assert not user.quests.active().exists()
+    assert user.quests.archived().get() == quest
+    set_archived(quest, False)
+    assert user.quests.active().get() == quest
+    assert list(user.activities.order_by('id').values_list('action', flat=True)) == [
+        'Регистрация', 'Квест создан', 'В архиве', 'Квест восстановлен',
+    ]

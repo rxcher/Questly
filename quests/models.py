@@ -59,7 +59,16 @@ class Tag(models.Model):
         verbose_name_plural = 'Теги'
 
 
+class QuestQuerySet(models.QuerySet):
+    def active(self):
+        return self.filter(archived_at__isnull=True)
+
+    def archived(self):
+        return self.filter(archived_at__isnull=False)
+
+
 class Quest(models.Model):
+    objects = QuestQuerySet.as_manager()
     ICONS = {'book': 'Книга', 'dumbbell': 'Гантель', 'water': 'Вода', 'lotus': 'Лотос',
              'bolt': 'Молния', 'moon': 'Луна', 'heart': 'Сердце', 'sword': 'Меч',
              'leaf': 'Лист', 'gem': 'Кристалл'}

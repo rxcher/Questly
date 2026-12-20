@@ -111,7 +111,7 @@ class Dashboard:
             totals[day] += xp
 
         quests = []
-        active = user.quests.filter(archived_at=None).prefetch_related('tags').order_by('id')
+        active = user.quests.active().prefetch_related('tags').order_by('id')
         for quest in active:
             days = by_quest[quest.pk]
             quests.append(dict(**quest_data(quest), done=today in days, streak=streak(days, today),
@@ -137,7 +137,7 @@ dashboard = Dashboard(LinearLevels())
 
 def journal(user, page):
     events = Paginator(user.activities.all(), 20).get_page(page)
-    archive = user.quests.filter(archived_at__isnull=False).order_by('-archived_at')
+    archive = user.quests.archived().order_by('-archived_at')
     return events, archive
 
 
