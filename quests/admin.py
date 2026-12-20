@@ -27,7 +27,7 @@ class Accounts(UserAdmin):
     ordering = ('email',)
     readonly_fields = ('demo', 'last_login', 'date_joined')
     fieldsets = (
-        (None, {'fields': ('email', 'name', 'password', 'demo')}),
+        (None, {'fields': ('email', 'name', 'weekly_goal', 'password', 'demo')}),
         ('Доступ', {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
         ('История', {'fields': ('last_login', 'date_joined')}),
     )

@@ -1440,3 +1440,13 @@ fieldset label:has(:checked) {
         align-content: center;
     }
 }
+
+.goal {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    font-size: 13px;
+}
+.goal span { color: var(--dim); }

@@ -109,6 +109,8 @@ class Dashboard:
             week.append(dict(label=label, date=date.isoformat(), today=date == today,
                              active=date in totals, xp=totals[date]))
         stats['weekly'] = sum(d['xp'] for d in week)
+        stats['active_days'] = sum(d['active'] for d in week)
+        stats['goal'] = user.weekly_goal
         amount = sum(map(len, by_quest.values()))
         badges = [
             ('trophy', 'Первый шаг', 'Выполнить первый квест', amount, 1),

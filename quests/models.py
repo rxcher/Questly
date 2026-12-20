@@ -1,6 +1,7 @@
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
+from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.utils import timezone
 
@@ -21,6 +22,10 @@ class User(AbstractUser):
     email = models.EmailField('Почта', unique=True)
     name = models.CharField('Имя', max_length=32)
     demo = models.BooleanField('Демопрофиль', default=False)
+    weekly_goal = models.PositiveSmallIntegerField(
+        'Цель на неделю (дней с квестами)', default=5,
+        validators=[MinValueValidator(1), MaxValueValidator(7)],
+    )
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['name']
     objects = AccountManager()
@@ -35,6 +40,9 @@ class User(AbstractUser):
     get_short_name = get_full_name
 
     class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(weekly_goal__range=(1, 7)), name='goal_1_to_7')
+        ]
         verbose_name = 'пользователь'
         verbose_name_plural = 'Пользователи'
 

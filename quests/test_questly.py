@@ -201,7 +201,20 @@ def test_profile_form(client, user):
     client.force_login(user)
     assert client.get('/profile').status_code == 200
     assert client.post('/profile', {'name': ' '}).context['form'].errors
-    response = client.post('/profile', {'name': '  Анна   М. ', 'is_staff': True})
+    response = client.post('/profile', {'name': '  Анна   М. ', 'weekly_goal': 4, 'is_staff': True})
     assert response.status_code == 302
     user.refresh_from_db()
     assert user.name == 'Анна М.' and not user.is_staff
+
+
+def test_weekly_goal(client, user):
+    client.force_login(user)
+    for value in [0, 8]:
+        form = client.post('/profile', {'name': 'Анна', 'weekly_goal': value}).context['form']
+        assert 'weekly_goal' in form.errors
+    client.post('/profile', {'name': 'Анна', 'weekly_goal': 3})
+    user.refresh_from_db()
+    for _ in range(2):
+        Completion.objects.create(quest=user.quests.create(**DATA))
+    stats = dashboard.build(user)['stats']
+    assert (stats['goal'], stats['active_days']) == (3, 1)

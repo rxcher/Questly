@@ -47,7 +47,7 @@ class RegisterForm(forms.Form):
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ['name']
+        fields = ['name', 'weekly_goal']
 
     def clean_name(self):
         return ' '.join(self.cleaned_data['name'].split())

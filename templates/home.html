@@ -63,6 +63,10 @@
                 <div class="{{ d.today|yesno:'today,' }}" title="{{ d.date }} · {{ d.xp }} XP"><span>{{ d.label }}</span><div class="{{ d.active|yesno:'active,' }}">{% if d.active %}{% icon "check" %}{% endif %}</div></div>
                 {% endfor %}
             </div>
+            <a class="goal" href="{% url 'profile' %}">
+                <span>Цель недели</span>
+                <b>{{ stats.active_days }} из {{ stats.goal }} дн. {% if stats.active_days >= stats.goal %}✓{% endif %}</b>
+            </a>
         </section>
         <section class="panel awards">
             <div class="heading"><h3>Достижения</h3><a href="/achievements">Все {% icon "chevron-right" %}</a></div>
