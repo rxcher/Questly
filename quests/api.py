@@ -53,7 +53,8 @@ class QuestList(APIView):
         return Response(quest_data(quest), status=201)
 
 
-class OwnedQuest(APIView):
+class OwnedQuestMixin:
+    """Shared object lookup, permission check and lock for write requests."""
     permission_classes = [IsAuthenticated, OwnerOnly]
 
     def current(self, request, pk, include_archive=False):
@@ -67,7 +68,7 @@ class OwnedQuest(APIView):
         return quest
 
 
-class QuestDetail(OwnedQuest):
+class QuestDetail(OwnedQuestMixin, APIView):
     def get(self, request, pk):
         return Response(quest_data(self.current(request, pk)))
 
@@ -85,14 +86,14 @@ class QuestDetail(OwnedQuest):
         return Response({'archived': True})
 
 
-class Restore(OwnedQuest):
+class Restore(OwnedQuestMixin, APIView):
     @transaction.atomic
     def post(self, request, pk):
         set_archived(self.current(request, pk, include_archive=True), False)
         return Response({'archived': False})
 
 
-class Check(OwnedQuest):
+class Check(OwnedQuestMixin, APIView):
     @transaction.atomic
     def post(self, request, pk):
         return Response({'change': toggle(self.current(request, pk), True)})

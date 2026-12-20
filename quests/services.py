@@ -49,6 +49,26 @@ def longest(days):
     return best
 
 
+def calendar_week(totals, today):
+    week = []
+    for index, label in enumerate('Пн Вт Ср Чт Пт Сб Вс'.split()):
+        date = today + timedelta(days=index-today.weekday())
+        week.append(dict(label=label, date=date.isoformat(), today=date == today,
+                         active=date in totals, xp=totals[date]))
+    return week
+
+
+def achievements(totals, stats, amount):
+    return [
+        ('trophy', 'Первый шаг', 'Выполнить первый квест', amount, 1),
+        ('fire', 'В огне', 'Выполнять квесты 7 дней подряд', longest(totals), 7),
+        ('gem', 'Коллекционер', 'Набрать 1 000 XP', stats['total'], 1000),
+        ('sword', 'Мастер', 'Выполнить 50 квестов', amount, 50),
+        ('bolt', 'На скорости', 'Набрать 150 XP за один день', max(totals.values(), default=0), 150),
+        ('crown', 'Легенда', 'Достичь 15 уровня', stats['level'], 15),
+    ]
+
+
 def toggle(quest, done):
     """Caller holds the quest row lock until the transaction commits."""
     today = timezone.localdate()
@@ -103,23 +123,11 @@ class Dashboard:
         stats.update(completed=completed, count=count, percent=round(100*completed/count) if count else 0,
                      streak=streak(totals, today), earned=totals[today])
 
-        week = []
-        for index, label in enumerate('Пн Вт Ср Чт Пт Сб Вс'.split()):
-            date = today + timedelta(days=index-today.weekday())
-            week.append(dict(label=label, date=date.isoformat(), today=date == today,
-                             active=date in totals, xp=totals[date]))
+        week = calendar_week(totals, today)
         stats['weekly'] = sum(d['xp'] for d in week)
         stats['active_days'] = sum(d['active'] for d in week)
         stats['goal'] = user.weekly_goal
-        amount = sum(map(len, by_quest.values()))
-        badges = [
-            ('trophy', 'Первый шаг', 'Выполнить первый квест', amount, 1),
-            ('fire', 'В огне', 'Выполнять квесты 7 дней подряд', longest(totals), 7),
-            ('gem', 'Коллекционер', 'Набрать 1 000 XP', stats['total'], 1000),
-            ('sword', 'Мастер', 'Выполнить 50 квестов', amount, 50),
-            ('bolt', 'На скорости', 'Набрать 150 XP за один день', max(totals.values(), default=0), 150),
-            ('crown', 'Легенда', 'Достичь 15 уровня', stats['level'], 15),
-        ]
+        badges = achievements(totals, stats, sum(map(len, by_quest.values())))
         return dict(quests=quests, stats=stats, week=week, badges=badges,
                     tags=list(Tag.objects.values('id', 'name')), day=today.isoformat())
 

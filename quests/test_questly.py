@@ -232,3 +232,16 @@ def test_tags_in_one_query(django_assert_num_queries):
         assert len(serializer.validated_data['tags']) == n
     for bad in ([ids[0], ids[0]], [max(ids)+1], ids + [10]):
         assert not QuestSerializer(data={**DATA, 'tags': bad}).is_valid()
+
+
+def test_different_level_strategy(user):
+    from .services import Dashboard
+
+    class TrainingLevels(LinearLevels):
+        step = 50
+
+    Completion.objects.create(quest=user.quests.create(**DATA))
+    normal = dashboard.build(user)['stats']
+    training = Dashboard(TrainingLevels()).build(user)['stats']
+    assert normal['total'] == training['total'] == 50
+    assert normal['level'] == 1 and training['level'] == 2
