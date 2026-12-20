@@ -22,6 +22,7 @@ class User(AbstractUser):
     email = models.EmailField('Почта', unique=True)
     name = models.CharField('Имя', max_length=32)
     demo = models.BooleanField('Демопрофиль', default=False)
+    last_seen = models.DateTimeField('Последняя активность', null=True, editable=False)
     weekly_goal = models.PositiveSmallIntegerField(
         'Цель на неделю (дней с квестами)', default=5,
         validators=[MinValueValidator(1), MaxValueValidator(7)],

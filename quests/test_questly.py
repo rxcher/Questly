@@ -277,3 +277,27 @@ def test_feed_filter(client, user):
     entry.delete()
     events = client.get('/feed?filter=xp').context['events']
     assert [event.change for event in events] == [-50, 50]
+
+
+def test_last_seen_middleware(client, user):
+    client.force_login(user)
+    assert user.last_seen is None
+    client.get('/profile')
+    user.refresh_from_db()
+    first = user.last_seen
+    assert first is not None
+    client.get('/profile')
+    user.refresh_from_db()
+    assert user.last_seen == first
+
+
+def test_export_gate(client, user):
+    assert client.get('/profile/export').status_code == 302
+    client.get('/')
+    assert client.get('/profile/export').status_code == 403
+    client.force_login(user)
+    Completion.objects.create(quest=user.quests.create(**DATA))
+    result = client.get('/profile/export')
+    assert result.status_code == 200
+    assert result.json()['stats']['total'] == 50
+    assert len(result.json()['completions']) == 1

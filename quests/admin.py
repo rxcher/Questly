@@ -21,15 +21,15 @@ class AddAccount(UserCreationForm):
 @admin.register(User)
 class Accounts(UserAdmin):
     add_form = AddAccount
-    list_display = ('email', 'name', 'xp', 'level', 'demo', 'is_active', 'is_staff')
+    list_display = ('email', 'name', 'xp', 'level', 'last_seen', 'demo', 'is_active', 'is_staff')
     list_filter = ('demo', 'is_staff', 'is_active')
     search_fields = ('email', 'name')
     ordering = ('email',)
-    readonly_fields = ('demo', 'last_login', 'date_joined')
+    readonly_fields = ('demo', 'last_login', 'date_joined', 'last_seen')
     fieldsets = (
         (None, {'fields': ('email', 'name', 'weekly_goal', 'password', 'demo')}),
         ('Доступ', {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
-        ('История', {'fields': ('last_login', 'date_joined')}),
+        ('История', {'fields': ('last_login', 'date_joined', 'last_seen')}),
     )
     add_fieldsets = ((None, {'fields': ('email', 'name', 'password1', 'password2')}),)
 

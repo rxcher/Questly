@@ -16,6 +16,7 @@
             {% if field.errors %}<div class="error" role="alert">{{ field.errors }}</div>{% endif %}
         {% endfor %}
         <button class="primary">Сохранить</button>
+        {% if can_export %}<a href="{% url 'export-progress' %}">Скачать прогресс в JSON</a>{% endif %}
         <a href="/">Вернуться к квестам</a>
     </form>
 </section>

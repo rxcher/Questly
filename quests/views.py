@@ -2,8 +2,9 @@ from django.conf import settings
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
+from django.core.exceptions import PermissionDenied
 from django.db import connection, transaction
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
@@ -11,6 +12,7 @@ from django.views.decorators.http import require_GET, require_POST, require_http
 
 from .forms import LoginForm, ProfileForm, RegisterForm
 from .models import Completion, Quest
+from .permissions import Gate
 from .services import dashboard, demo, journal, streak
 
 
@@ -85,4 +87,18 @@ def profile(request):
             with transaction.atomic():
                 form.instance.save(update_fields=form.changed_data)
         return redirect('home')
-    return render(request, 'profile.html', {'form': form})
+    return render(request, 'profile.html', {'form': form, 'can_export': Gate.can_export(request.user)})
+
+
+@login_required
+@require_GET
+def export_progress(request):
+    if not Gate.can_export(request.user):
+        raise PermissionDenied
+    history = Completion.objects.filter(quest__user=request.user).order_by('-day', 'id')
+    result = {
+        'stats': dashboard.build(request.user)['stats'],
+        'completions': list(history.values('day', 'quest__title', 'xp')),
+    }
+    return JsonResponse(result, json_dumps_params={'ensure_ascii': False, 'indent': 2},
+                        headers={'Content-Disposition': 'attachment; filename="questly-progress.json"'})

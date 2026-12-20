@@ -9,7 +9,7 @@ from rest_framework.views import APIView
 
 from .forms import LoginForm, RegisterForm
 from .models import Quest
-from .permissions import BearerToken, OwnerOnly
+from .permissions import BearerToken, QuestPolicy
 from .serializers import QuestSerializer
 from .services import dashboard, journal, quest_data, set_archived, toggle
 
@@ -55,7 +55,7 @@ class QuestList(APIView):
 
 class OwnedQuestMixin:
     """Shared object lookup, permission check and lock for write requests."""
-    permission_classes = [IsAuthenticated, OwnerOnly]
+    permission_classes = [IsAuthenticated, QuestPolicy]
 
     def current(self, request, pk, include_archive=False):
         queryset = Quest.objects.all()
