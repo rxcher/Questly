@@ -135,8 +135,11 @@ class Dashboard:
 dashboard = Dashboard(LinearLevels())
 
 
-def journal(user, page):
-    events = Paginator(user.activities.all(), 20).get_page(page)
+def journal(user, page, xp_only=False):
+    history = user.activities.all()
+    if xp_only:
+        history = history.exclude(change=0)
+    events = Paginator(history, 20).get_page(page)
     archive = user.quests.archived().order_by('-archived_at')
     return events, archive
 

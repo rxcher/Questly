@@ -3,7 +3,11 @@
 {% block title %}Журнал{% endblock %}
 {% block content %}
 <section class="subpage">
-    <h1>Журнал</h1>
+    <div class="heading">
+        <h1>Журнал</h1>
+        {% if xp_only %}<a href="/feed">Все события</a>
+        {% else %}<a href="/feed?filter=xp">Только опыт</a>{% endif %}
+    </div>
     <div class="columns">
         <div>
         <div class="panel history">
@@ -17,8 +21,8 @@
         {% endfor %}
         </div>
         <div class="pages">
-            {% if events.has_previous %}<a href="?page={{ events.previous_page_number }}">← Новее</a>{% endif %}
-            {% if events.has_next %}<a href="?page={{ events.next_page_number }}">Раньше →</a>{% endif %}
+            {% if events.has_previous %}<a href="?{% if xp_only %}filter=xp&amp;{% endif %}page={{ events.previous_page_number }}">← Новее</a>{% endif %}
+            {% if events.has_next %}<a href="?{% if xp_only %}filter=xp&amp;{% endif %}page={{ events.next_page_number }}">Раньше →</a>{% endif %}
         </div>
         </div>
         <section class="panel archive">

@@ -269,3 +269,11 @@ def test_archive_event_sequence(user):
     assert list(user.activities.order_by('id').values_list('action', flat=True)) == [
         'Регистрация', 'Квест создан', 'В архиве', 'Квест восстановлен',
     ]
+
+
+def test_feed_filter(client, user):
+    client.force_login(user)
+    entry = Completion.objects.create(quest=user.quests.create(**DATA))
+    entry.delete()
+    events = client.get('/feed?filter=xp').context['events']
+    assert [event.change for event in events] == [-50, 50]

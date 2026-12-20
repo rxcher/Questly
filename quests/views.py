@@ -41,10 +41,11 @@ def achievements(request):
 
 @login_required
 def feed(request):
-    events, archive = journal(request.user, request.GET.get('page'))
+    xp_only = request.GET.get('filter') == 'xp'
+    events, archive = journal(request.user, request.GET.get('page'), xp_only)
     days = Completion.objects.filter(quest__user=request.user).values_list('day', flat=True)
     return render(request, 'feed.html', {
-        'events': events, 'archive': archive,
+        'events': events, 'archive': archive, 'xp_only': xp_only,
         'stats': {'streak': streak(set(days), timezone.localdate())},
     })
 
