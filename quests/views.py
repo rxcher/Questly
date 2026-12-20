@@ -9,7 +9,7 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
-from .forms import LoginForm, RegisterForm
+from .forms import LoginForm, ProfileForm, RegisterForm
 from .models import Completion, Quest
 from .services import dashboard, demo, journal, streak
 
@@ -72,3 +72,14 @@ def health(request):
     with connection.cursor() as cursor:
         cursor.execute('SELECT 1')
     return HttpResponse('OK')
+
+
+@login_required
+@require_http_methods(['GET', 'POST'])
+def profile(request):
+    data = request.POST if request.method == 'POST' else None
+    form = ProfileForm(data, instance=request.user)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('home')
+    return render(request, 'profile.html', {'form': form})

@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}Мой профиль{% endblock %}
+{% block content %}
+<section class="auth panel">
+    <div class="scene"></div>
+    <form method="post">
+        {% csrf_token %}
+        <h2>Мой профиль</h2>
+        {% if user.demo %}
+            <p class="muted">Демопрофиль временный. Для личного прогресса <a href="/register">создайте аккаунт</a>.</p>
+        {% else %}
+            <p class="muted">{{ user.email }}</p>
+        {% endif %}
+        {% for field in form %}
+            <label>{{ field.label }}{{ field }}</label>
+            {% if field.errors %}<div class="error" role="alert">{{ field.errors }}</div>{% endif %}
+        {% endfor %}
+        <button class="primary">Сохранить</button>
+        <a href="/">Вернуться к квестам</a>
+    </form>
+</section>
+{% endblock %}

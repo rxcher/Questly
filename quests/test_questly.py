@@ -194,3 +194,14 @@ def test_parallel_clicks():
     assert sorted(results) == [200, 409]
     assert quest.completions.count() == 1
     assert dashboard.build(player)['stats']['total'] == 50
+
+
+def test_profile_form(client, user):
+    assert client.get('/profile').status_code == 302
+    client.force_login(user)
+    assert client.get('/profile').status_code == 200
+    assert client.post('/profile', {'name': ' '}).context['form'].errors
+    response = client.post('/profile', {'name': '  Анна   М. ', 'is_staff': True})
+    assert response.status_code == 302
+    user.refresh_from_db()
+    assert user.name == 'Анна М.' and not user.is_staff

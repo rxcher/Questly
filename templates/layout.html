@@ -28,6 +28,7 @@
             <details>
                 <summary class="profile" aria-label="Профиль"><span class="avatar"><img src="/static/art/knight.png" alt=""></span><span>{{ user.name }}</span>{% icon "chevron-down" %}</summary>
                 <div class="menu">
+                    <a href="{% url 'profile' %}">{% icon "pencil" %}Мой профиль</a>
                     {% if user.demo %}
                     <small>Демопрофиль · прогресс временный</small>
                     <a href="/register">{% icon "user-plus" %}Регистрация</a>

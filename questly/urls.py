@@ -5,6 +5,7 @@ from quests import api, views
 
 urlpatterns = [
     path('', views.home, name='home'),
+    path('profile', views.profile, name='profile'),
     path('login', views.account, name='login'),
     path('register', views.account, {'register': True}, name='register'),
     path('logout', views.signout, name='logout'),

@@ -42,3 +42,12 @@ class RegisterForm(forms.Form):
             self.add_error('email', 'Эта почта уже зарегистрирована.')
             return False
         return True
+
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['name']
+
+    def clean_name(self):
+        return ' '.join(self.cleaned_data['name'].split())
