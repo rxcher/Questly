@@ -1,0 +1,49 @@
+{% load quest_ui %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101019">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{% block title %}Мои квесты{% endblock %} · Questly</title>
+    <link rel="icon" href="/static/art/sword.png">
+    <link rel="stylesheet" href="/static/app.css">
+    <script defer src="/static/app.js"></script>
+</head>
+<body>
+<header>
+    <div class="wrap bar">
+        <a href="/" class="brand"><img src="/static/art/sword.png" alt="">Questly</a>
+        {% if not auth_page %}
+        <nav>
+            <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>{% icon "swords" %}Квесты</a>
+            <a href="/feed" {% if request.path == '/feed' %}aria-current="page"{% endif %}>{% icon "scroll-text" %}Журнал</a>
+            <a href="/achievements" {% if request.path == '/achievements' %}aria-current="page"{% endif %}>{% icon "trophy" %}Достижения</a>
+        </nav>
+        <div class="account">
+            {% if stats %}
+            <span class="fire" title="Серия дней с выполненными квестами"><img src="/static/art/fire.png" alt="Серия">{{ stats.streak|days }}</span>
+            {% endif %}
+            <details>
+                <summary class="profile" aria-label="Профиль"><span class="avatar"><img src="/static/art/knight.png" alt=""></span><span>{{ user.name }}</span>{% icon "chevron-down" %}</summary>
+                <div class="menu">
+                    {% if user.demo %}
+                    <small>Демопрофиль · прогресс временный</small>
+                    <a href="/register">{% icon "user-plus" %}Регистрация</a>
+                    <a href="/login">{% icon "log-in" %}Войти</a>
+                    {% else %}
+                    <small>{{ user.email }}</small>
+                    {% endif %}
+                    {% if user.is_staff %}<a href="/admin/">{% icon "shield" %}Админка</a>{% endif %}
+                    <form method="post" action="/logout">{% csrf_token %}<button>{% icon "log-out" %}Выйти</button></form>
+                </div>
+            </details>
+        </div>
+        {% endif %}
+    </div>
+</header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

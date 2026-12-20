@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% load quest_ui %}
+{% block title %}Журнал{% endblock %}
+{% block content %}
+<section class="subpage">
+    <h1>Журнал</h1>
+    <div class="columns">
+        <div>
+        <div class="panel history">
+        {% for item in events %}
+            <div class="entry">
+                <div><small>{{ item.created_at|date:'j M, H:i' }} · {{ item.action }}</small><h3>{{ item.title }}</h3></div>
+                {% if item.change %}<b class="reward">{% if item.change > 0 %}+{% endif %}{{ item.change }} XP</b>{% endif %}
+            </div>
+        {% empty %}
+            <div class="empty">Здесь появится история ваших квестов.</div>
+        {% endfor %}
+        </div>
+        <div class="pages">
+            {% if events.has_previous %}<a href="?page={{ events.previous_page_number }}">← Новее</a>{% endif %}
+            {% if events.has_next %}<a href="?page={{ events.next_page_number }}">Раньше →</a>{% endif %}
+        </div>
+        </div>
+        <section class="panel archive">
+            <h3>Архив квестов</h3>
+            {% for quest in archive %}
+            <div class="entry">{{ quest.title }}<button data-restore="{{ quest.id }}" aria-label="Восстановить {{ quest.title }}" title="Восстановить">{% icon "archive-restore" %}</button></div>
+            {% empty %}
+                <p class="muted">В архиве пока нет квестов.</p>
+            {% endfor %}
+        </section>
+    </div>
+</section>
+{% endblock %}

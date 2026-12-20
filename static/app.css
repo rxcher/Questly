@@ -1,0 +1,1442 @@
+@font-face {
+    font-family: Manrope;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('/static/manrope-cyrillic-wght-normal.woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: Manrope;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('/static/manrope-latin-wght-normal.woff2');
+    unicode-range:
+        U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+    color-scheme: dark;
+    --bg: #101018;
+    --panel: #1a1a27;
+    --border: #2a2a3b;
+    --dim: #a09fb6;
+    --purple: #ae93ff;
+    --accent: #8957f9;
+    --gold: #ffd567;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    color: #f6f5ff;
+    background: var(--bg);
+    font:
+        600 15px/1.5 Manrope,
+        system-ui,
+        sans-serif;
+}
+button,
+input,
+select {
+    font: inherit;
+    color: inherit;
+}
+button,
+summary,
+a {
+    cursor: pointer;
+    transition:
+        color 0.16s,
+        background 0.16s,
+        box-shadow 0.16s;
+    touch-action: manipulation;
+}
+button {
+    padding: 0;
+    border: 0;
+    background: none;
+}
+button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible,
+label:focus-within:has(input[type='radio']),
+label:focus-within:has(input[type='checkbox']) {
+    outline: 2px solid var(--purple);
+    outline-offset: 3px;
+}
+[hidden] {
+    display: none !important;
+}
+a {
+    text-decoration: none;
+    color: var(--purple);
+}
+a:hover {
+    color: white;
+}
+img {
+    image-rendering: pixelated;
+}
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.035em;
+}
+h1 {
+    font-size: 32px;
+}
+h2 {
+    font-size: 25px;
+}
+h3 {
+    font-size: 19px;
+}
+.wrap {
+    width: min(1120px, 91%);
+    margin: auto;
+}
+main.wrap {
+    padding: 30px 0 60px;
+}
+.icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    flex: none;
+}
+header {
+    background: #15151f;
+    border-bottom: 1px solid #272734;
+}
+.bar,
+.brand,
+nav,
+nav a,
+.account,
+.profile,
+.fire,
+.hero,
+.level,
+.rank,
+.amount,
+.heading,
+.primary,
+.filters,
+.quest,
+.meta,
+.meta span,
+.reward,
+.summary,
+.week,
+.awards a,
+.entry,
+.pages,
+.menu a,
+.menu button,
+.toggle,
+summary {
+    display: flex;
+    align-items: center;
+}
+.bar {
+    height: 76px;
+    justify-content: space-between;
+    gap: 20px;
+}
+.brand {
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -1px;
+    color: white;
+    gap: 9px;
+}
+.brand img {
+    width: 39px;
+    filter: drop-shadow(0 0 9px #8f51fa55);
+}
+nav {
+    height: 100%;
+    gap: 34px;
+}
+nav a {
+    font-size: 15px;
+    position: relative;
+    color: var(--dim);
+    gap: 9px;
+    height: 100%;
+    font-weight: 700;
+}
+nav a[aria-current] {
+    color: var(--purple);
+}
+nav a[aria-current]:after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    width: 100%;
+    height: 3px;
+    background: #9567ff;
+    border-radius: 3px 3px 0 0;
+}
+.account,
+.profile {
+    gap: 11px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.fire {
+    color: #ffb16f;
+    gap: 6px;
+    margin-right: 10px;
+    border-right: 1px solid #333343;
+    padding-right: 22px;
+}
+.fire img {
+    width: 23px;
+}
+details {
+    position: relative;
+}
+summary {
+    list-style: none;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+.profile > span:nth-child(2) {
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.profile .icon {
+    width: 16px;
+    color: var(--dim);
+}
+.avatar {
+    position: relative;
+    background: #47406b;
+    width: 38px;
+    height: 38px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 1px solid #77629e;
+}
+.avatar img {
+    width: 57px;
+    position: absolute;
+    left: -11px;
+    top: -2px;
+}
+.menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 178px;
+    z-index: 10;
+    background: #232333;
+    box-shadow: 0 12px 35px #080816a8;
+    border: 1px solid #38374b;
+    padding: 6px;
+    border-radius: 13px;
+    font-size: 14px;
+}
+.account .menu {
+    width: 220px;
+}
+.menu small {
+    display: block;
+    padding: 10px 12px;
+    overflow-wrap: anywhere;
+    color: var(--dim);
+}
+.menu a,
+.menu button {
+    gap: 10px;
+    color: #eeeaff;
+    padding: 10px 12px;
+    width: 100%;
+    border-radius: 8px;
+}
+.menu a:hover,
+.menu button:hover {
+    background: #34314c;
+    color: #c9b3ff;
+}
+.menu .icon {
+    width: 17px;
+}
+.hero {
+    background: #211e44;
+    isolation: isolate;
+    position: relative;
+    border: 1px solid #48406b;
+    border-radius: 22px;
+    overflow: hidden;
+    height: clamp(204px, 18.5vw, 228px);
+    gap: 2.3%;
+    padding: 0 3.1%;
+}
+.hero:before,
+.scene {
+    background: url(/static/art/valley.png) center/100% 100% no-repeat;
+    image-rendering: pixelated;
+}
+.hero:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+.knight {
+    width: 15%;
+    position: relative;
+}
+.knight img {
+    display: block;
+    position: relative;
+    width: 100%;
+    filter: drop-shadow(0 6px 0 #100d3245);
+    transform: translateY(-3%);
+}
+.knight:before,
+.knight:after {
+    content: '';
+    position: absolute;
+    bottom: 2%;
+    width: 100%;
+    height: 11%;
+    border-radius: 50%;
+    box-shadow:
+        0 0 16px #985aff80,
+        inset 0 1px 8px #b580ff90;
+    border: 2px solid #af8cff77;
+    background: #7946de61;
+}
+.knight:after {
+    z-index: -1;
+    width: 80%;
+    height: 8%;
+    left: 10%;
+    bottom: 4%;
+    border-color: #d9c1ff88;
+}
+.xp {
+    width: 32%;
+}
+.level {
+    gap: 15px;
+    white-space: nowrap;
+}
+.rank {
+    font-size: 13px;
+    color: #c6aeff;
+    background: #49347d9e;
+    border: 1px solid #7858b898;
+    border-radius: 9px;
+    gap: 6px;
+    padding: 5px 10px;
+    font-weight: 700;
+}
+.rank .icon {
+    width: 15px;
+    height: 16px;
+    fill: #ad85ff40;
+}
+.amount,
+.heading,
+.entry,
+.pages {
+    justify-content: space-between;
+}
+.amount {
+    font-size: 14px;
+    color: #dad4f4;
+    margin: 21px 0 9px;
+    font-weight: 600;
+}
+.amount b {
+    font-weight: 800;
+    color: white;
+}
+.track {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #1010299e;
+    box-shadow: 0 1px 1px #c3abff21;
+}
+.track > div {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(95deg, #8247ff, #bb87ff);
+    box-shadow:
+        inset 0 2px 0 #ffffff3d,
+        0 0 12px #8957f952;
+}
+.remaining {
+    font-size: 13px;
+    color: #bab5d6;
+    margin-top: 11px;
+}
+.remaining b {
+    color: #ede8ff;
+    font-weight: 700;
+}
+.columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(324px, 1fr);
+    gap: 28px;
+    margin-top: 32px;
+    align-items: start;
+}
+.heading {
+    gap: 12px;
+}
+.primary {
+    border: 1px solid #9e70ff;
+    background: linear-gradient(#915dff, #7b46ec);
+    padding: 0 17px;
+    height: 43px;
+    gap: 8px;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 11px;
+    box-shadow:
+        inset 0 1px 0 #ffffff21,
+        0 4px 15px #6226fc24;
+}
+.primary:hover {
+    background: #9968ff;
+    box-shadow: 0 3px 20px #8048ee4a;
+}
+.primary .icon {
+    stroke-width: 2.4;
+}
+.filters {
+    gap: 6px;
+    margin: 17px 0 18px;
+}
+.filters button {
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dim);
+    padding: 7px 14px;
+}
+.filters button span {
+    margin-left: 4px;
+}
+.filters button[aria-pressed='true'] {
+    color: #bc9dff;
+    background: #30244c;
+}
+.filters button:hover {
+    color: #e7ddff;
+}
+.list,
+aside {
+    display: grid;
+    gap: 12px;
+}
+aside {
+    gap: 20px;
+}
+.panel {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 17px;
+    padding: 23px;
+}
+.quest {
+    gap: 17px;
+    padding: 16px 15px 16px 18px;
+    min-height: 88px;
+    border-radius: 15px;
+    transition:
+        background 0.18s,
+        border 0.18s;
+}
+.quest:hover {
+    border-color: #403957;
+    background: #1d1d2c;
+}
+.tile {
+    flex: none;
+    width: 53px;
+    height: 53px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: #342855;
+}
+.tile img {
+    width: 36px;
+}
+.dumbbell,
+.water {
+    background: #1e3254;
+}
+.lotus,
+.heart {
+    background: #46243e;
+}
+.bolt {
+    background: #423424;
+}
+.leaf,
+.gem {
+    background: #1a3a39;
+}
+.quest-info {
+    flex: 1;
+    min-width: 0;
+}
+.quest h3 {
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -0.018em;
+}
+.meta {
+    margin-top: 7px;
+    color: var(--dim);
+    font-size: 13px;
+    gap: 12px;
+}
+.meta span,
+.difficulty span {
+    gap: 6px;
+}
+.meta span + span:before {
+    content: '';
+    height: 12px;
+    border-left: 1px solid #404054;
+    margin-right: 6px;
+}
+.meta .icon {
+    width: 15px;
+    height: 16px;
+    color: #ff9751;
+    fill: #ff914522;
+    stroke-width: 2.2;
+}
+.easy {
+    --dot: #4cdab0;
+}
+.medium {
+    --dot: #ffc65b;
+}
+.hard {
+    --dot: #ff767f;
+}
+i {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    background: var(--dot);
+    border-radius: 50%;
+}
+.reward {
+    color: var(--gold);
+    font-size: 14px;
+    gap: 4px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.reward img {
+    width: 18px;
+}
+.toggle {
+    height: 29px;
+    width: 29px;
+    border-radius: 9px;
+    border: 2px solid #626078;
+    justify-content: center;
+    margin-left: 8px;
+}
+.toggle .icon {
+    opacity: 0;
+    stroke-width: 3;
+}
+.toggle:hover {
+    border-color: #b89aff;
+    background: #352c50;
+}
+.toggle:hover .icon {
+    opacity: 0.5;
+}
+.done .toggle {
+    background: #8654ec;
+    border-color: #8654ec;
+}
+.done .toggle .icon {
+    opacity: 1;
+}
+.done h3 {
+    color: #a2a0ba;
+    text-decoration: line-through;
+}
+.done .tile {
+    opacity: 0.65;
+}
+.quest summary {
+    color: #9391ac;
+    padding: 6px 0;
+}
+.quest summary:hover {
+    color: white;
+}
+.summary {
+    gap: 22px;
+    margin: 21px 0 24px;
+}
+.ring {
+    border-radius: 50%;
+    width: 102px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(#ac80ff, var(--accent) var(--p), #303044 var(--p));
+}
+.ring b {
+    display: grid;
+    place-items: center;
+    background: var(--panel);
+    width: calc(100% - 18px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-size: 23px;
+    letter-spacing: -0.05em;
+}
+.fraction {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+.muted {
+    color: var(--dim);
+    font-size: 14px;
+}
+.summary .reward {
+    margin: 8px 0 0 -2px;
+    font-size: 13px;
+}
+.week {
+    border-top: 1px solid #303043;
+    justify-content: space-between;
+    padding-top: 18px;
+}
+.week > div {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dim);
+}
+.week > div > div {
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #292939;
+    margin-top: 9px;
+}
+.week .active {
+    background: #392962;
+    color: #ba99ff;
+}
+.week .icon {
+    width: 16px;
+    stroke-width: 3;
+}
+.week .today {
+    color: #c6a5ff;
+}
+.week .today > div {
+    box-shadow: 0 0 0 2px #9264ff;
+}
+.week .today > .active {
+    color: white;
+    background: #8859f8;
+}
+.awards .heading a {
+    font-size: 14px;
+    gap: 2px;
+}
+.awards .icon {
+    width: 16px;
+}
+.badges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin: 22px -10px 0;
+}
+.badges a {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #e4e1f4;
+}
+.badges img,
+.medal img {
+    width: 50px;
+    filter: drop-shadow(0 2px 12px #ffc23933);
+}
+.badges a:nth-child(3) img {
+    filter: drop-shadow(0 2px 12px #32f6a43d);
+}
+.locked img,
+.badges .locked img {
+    filter: grayscale(0.85);
+    opacity: 0.45;
+}
+.demo {
+    text-align: center;
+    font-size: 12px;
+    color: var(--dim);
+}
+.empty {
+    text-align: center;
+    color: var(--dim);
+    padding: 34px;
+}
+.empty img {
+    width: 48px;
+}
+.empty h3 {
+    margin: 12px auto 7px;
+    color: white;
+}
+dialog,
+.auth {
+    width: min(470px, 94vw);
+    padding: 0;
+    background: var(--panel);
+    border-radius: 22px;
+    color: inherit;
+    border: 1px solid #39374c;
+    box-shadow: 0 30px 70px #08071077;
+}
+dialog::backdrop {
+    background: #080812b8;
+    backdrop-filter: blur(5px);
+}
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+dialog form,
+.auth form {
+    display: grid;
+    gap: 20px;
+    padding: 28px;
+}
+dialog .muted,
+.auth .muted,
+.auth a {
+    font-size: 13px;
+}
+input:not([type='radio'], [type='checkbox']) {
+    display: block;
+    width: 100%;
+    margin-top: 9px;
+    background: #12121f;
+    border: 1px solid #3b3a50;
+    border-radius: 10px;
+    height: 46px;
+    padding: 0 13px;
+    outline: none;
+}
+input:focus {
+    border-color: #a87afd !important;
+}
+fieldset {
+    padding: 0;
+    margin: 0;
+    border: none;
+    min-width: 0;
+}
+legend {
+    margin-bottom: 9px;
+    padding: 0;
+}
+legend small {
+    color: var(--dim);
+    margin-left: 5px;
+}
+fieldset > div {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+.icons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+fieldset label {
+    position: relative;
+    cursor: pointer;
+    border: 1px solid #39384c;
+    background: #242436;
+    border-radius: 10px;
+    text-align: center;
+    padding: 7px;
+    font-size: 13px;
+    color: #c2c1d5;
+}
+fieldset input {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+fieldset img {
+    display: block;
+    width: 30px;
+    margin: auto;
+}
+fieldset label:has(:checked) {
+    background: #3f2e63;
+    border-color: #ab8aff;
+    color: white;
+}
+.difficulty label {
+    flex: 1;
+    display: grid;
+    gap: 3px;
+}
+.difficulty span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f5f3ff;
+    font-weight: 700;
+}
+.tags label {
+    padding: 5px 10px;
+}
+.error {
+    font-size: 14px;
+    color: #ff899d;
+}
+.error:empty {
+    display: none;
+}
+#notice {
+    position: fixed;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #35304d;
+    padding: 14px 21px;
+    border: 1px solid #7c63ab;
+    border-radius: 13px;
+    box-shadow: 0 9px 42px #0007;
+    z-index: 20;
+    width: max-content;
+    max-width: 92vw;
+    text-align: center;
+}
+.auth {
+    margin: 3vh auto;
+    overflow: hidden;
+}
+.scene {
+    height: 120px;
+    background-size: auto 160px;
+    background-position: 90% 33%;
+}
+.subpage {
+    padding-top: 12px;
+}
+.subpage > p {
+    margin-top: 8px;
+}
+.collection {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 27px;
+}
+.medal {
+    text-align: center;
+    padding: 32px 22px;
+}
+.medal:target {
+    border-color: var(--purple);
+}
+.medal img {
+    width: 74px;
+    margin-bottom: 13px;
+}
+.medal .muted,
+.archive p {
+    margin-top: 8px;
+}
+.medal .track {
+    height: 7px;
+    margin: 22px auto 8px;
+}
+.medal strong,
+.archive button {
+    color: var(--purple);
+    font-size: 14px;
+}
+.entry {
+    padding: 16px 0;
+    gap: 18px;
+    overflow-wrap: anywhere;
+}
+.entry > div {
+    min-width: 0;
+}
+.entry + .entry,
+.archive .entry {
+    border-top: 1px solid var(--border);
+}
+.archive .entry:first-of-type {
+    margin-top: 16px;
+}
+.entry small {
+    color: var(--dim);
+}
+.entry h3 {
+    margin-top: 4px;
+    font-size: 16px;
+}
+.history {
+    padding: 5px 22px;
+}
+.pages {
+    margin-top: 18px;
+}
+@media (max-width: 1050px) {
+    .wrap {
+        width: 94%;
+    }
+    .columns {
+        gap: 19px;
+        grid-template-columns: minmax(0, 1fr) 307px;
+    }
+    .xp {
+        width: 34%;
+    }
+    .level {
+        gap: 9px;
+    }
+    h1 {
+        font-size: 28px;
+    }
+    .quest {
+        gap: 12px;
+        padding: 14px;
+    }
+    .progress,
+    .awards {
+        padding: 18px;
+    }
+    nav {
+        gap: 22px;
+    }
+    .summary {
+        gap: 16px;
+    }
+    .hero:before {
+        background-image:
+            linear-gradient(90deg, transparent 32%, #211d4282 50%, transparent 67%), url(/static/art/valley.png);
+    }
+}
+@media (max-width: 880px) {
+    .bar {
+        gap: 10px;
+    }
+    .profile > span:nth-child(2) {
+        display: none;
+    }
+    .account {
+        gap: 2px;
+    }
+    .fire {
+        padding-right: 12px;
+    }
+    nav {
+        gap: 16px;
+    }
+    nav a {
+        font-size: 14px;
+        gap: 6px;
+    }
+    .quest {
+        gap: 10px;
+        padding: 12px 10px;
+    }
+    .tile {
+        height: 43px;
+        width: 43px;
+    }
+    .quest h3 {
+        font-size: 15px;
+    }
+    .toggle {
+        margin-left: 0;
+        width: 26px;
+        height: 26px;
+    }
+    .reward {
+        font-size: 13px;
+    }
+    .meta {
+        font-size: 12px;
+        gap: 7px;
+    }
+    .columns {
+        grid-template-columns: minmax(0, 1fr) 285px;
+        gap: 16px;
+    }
+    .summary .muted {
+        font-size: 13px;
+    }
+    .ring {
+        width: 90px;
+    }
+    .badges a {
+        font-size: 11px;
+    }
+    h2 {
+        font-size: 21px;
+    }
+    .primary {
+        font-size: 13px;
+        padding: 0 11px;
+        gap: 5px;
+    }
+    .level {
+        flex-wrap: wrap;
+    }
+    .hero {
+        height: 180px;
+    }
+    .xp {
+        width: 37%;
+    }
+    .amount {
+        margin: 13px 0 6px;
+    }
+    .hero h1 {
+        font-size: 25px;
+    }
+    .rank {
+        padding: 3px 7px;
+        font-size: 12px;
+    }
+    .badges img {
+        width: 44px;
+    }
+}
+@media (max-width: 760px) {
+    .wrap {
+        width: min(92%, 610px);
+    }
+    .bar {
+        height: auto;
+        flex-wrap: wrap;
+        padding-top: 12px;
+        gap: 8px;
+    }
+    .brand {
+        font-size: 22px;
+        gap: 6px;
+        padding: 3px 0;
+    }
+    .brand img,
+    .avatar {
+        width: 33px;
+    }
+    .avatar {
+        height: 33px;
+    }
+    .avatar img {
+        width: 51px;
+    }
+    .profile {
+        gap: 6px;
+    }
+    nav {
+        order: 3;
+        width: 100%;
+        height: 46px;
+        justify-content: space-between;
+        gap: 4px;
+    }
+    nav a {
+        font-size: 13px;
+        gap: 5px;
+    }
+    nav .icon {
+        width: 17px;
+    }
+    main.wrap {
+        padding-top: 18px;
+    }
+    .columns,
+    .collection {
+        grid-template-columns: 100%;
+        margin-top: 22px;
+    }
+    .collection {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .medal {
+        padding: 16px 12px;
+    }
+    .medal h3 {
+        font-size: 16px;
+    }
+    .medal .muted {
+        font-size: 12px;
+        min-height: 37px;
+    }
+    .medal img {
+        width: 51px;
+    }
+    .hero {
+        height: 166px;
+        border-radius: 16px;
+    }
+    .hero:before {
+        background-size:
+            100% 100%,
+            auto 100%;
+        background-position: 90% center;
+        background-image:
+            linear-gradient(90deg, #231f47 0%, #211d42dd 42%, #211d4299 62%, transparent 88%),
+            url(/static/art/valley.png);
+    }
+    .knight {
+        width: 21%;
+    }
+    .xp {
+        width: 46%;
+    }
+    .remaining,
+    .amount {
+        font-size: 12px;
+    }
+    .hero h1 {
+        font-size: 22px;
+    }
+    .filters {
+        margin: 12px 0;
+    }
+    .filters button {
+        font-size: 13px;
+    }
+    .quest {
+        min-height: 77px;
+    }
+    .progress {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 15px;
+    }
+    .progress h3 {
+        grid-column: 1/-1;
+    }
+    .summary {
+        margin: 16px 0 0;
+        gap: 12px;
+    }
+    .week {
+        align-self: center;
+        gap: 5px;
+        padding: 0;
+        border: none;
+    }
+    .ring {
+        width: 77px;
+    }
+    .ring b {
+        font-size: 18px;
+        width: calc(100% - 14px);
+    }
+    .badges a {
+        font-size: 13px;
+    }
+    .badges img {
+        width: 50px;
+    }
+    .auth {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+    .quest h3 {
+        font-size: 16px;
+    }
+}
+@media (max-width: 580px) {
+    .hero {
+        height: 153px;
+        gap: 3%;
+    }
+    .hero:before {
+        background-position: 92% center;
+        background-image:
+            linear-gradient(
+                90deg,
+                #211e44 0%,
+                #211d42f0 36%,
+                #211d42af 64%,
+                #211d4266 78%,
+                transparent 99%
+            ),
+            url(/static/art/valley.png);
+    }
+    .xp {
+        width: 61%;
+    }
+    .knight {
+        width: 26%;
+    }
+    .rank {
+        font-size: 10px;
+        padding: 3px 5px;
+        gap: 3px;
+    }
+    .rank .icon {
+        width: 12px;
+        height: 13px;
+    }
+    .hero h1 {
+        font-size: 20px;
+    }
+    .amount,
+    .remaining {
+        font-size: 11px;
+    }
+    .track {
+        height: 9px;
+    }
+    .heading {
+        gap: 6px;
+    }
+    .heading h2 {
+        font-size: 19px;
+    }
+    .primary {
+        height: 39px;
+        font-size: 12px;
+        padding: 0 9px;
+    }
+    .primary .icon {
+        width: 16px;
+    }
+    .filters button {
+        padding: 6px 10px;
+    }
+    .quest {
+        gap: 9px;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        grid-template-rows: auto auto;
+        row-gap: 4px;
+        padding: 14px 10px 13px 13px;
+    }
+    .tile,
+    .toggle,
+    .quest details {
+        grid-row: 1/3;
+    }
+    .tile {
+        grid-column: 1;
+    }
+    .toggle {
+        grid-column: 3;
+    }
+    .quest details {
+        grid-column: 4;
+    }
+    .quest-info {
+        display: contents;
+    }
+    .quest h3 {
+        grid-row: 1;
+        grid-column: 2;
+        font-size: 15px;
+    }
+    .meta,
+    .quest .reward {
+        font-size: 11px;
+        line-height: 16px;
+        grid-row: 2;
+        grid-column: 2;
+        margin-top: 0;
+        gap: 4px;
+    }
+    .quest .reward {
+        justify-self: end;
+        gap: 1px;
+    }
+    .quest .reward img,
+    .meta .icon {
+        width: 13px;
+    }
+    .meta span {
+        gap: 4px;
+    }
+    .meta span + span:before {
+        margin-right: 0;
+    }
+    .progress {
+        display: block;
+    }
+    .week {
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+    }
+    .summary {
+        justify-content: center;
+        gap: 22px;
+        margin: 16px 0;
+    }
+    .ring {
+        width: 90px;
+    }
+    .fire {
+        font-size: 13px;
+    }
+    dialog form,
+    .auth form {
+        padding: 19px;
+        gap: 15px;
+    }
+    fieldset label {
+        padding: 7px 4px;
+        font-size: 12px;
+    }
+    .difficulty span {
+        gap: 3px;
+    }
+    .hero .level {
+        gap: 6px;
+    }
+    .menu {
+        z-index: 15;
+    }
+}
+@media (max-width: 400px) {
+    .heading h2 {
+        font-size: 17px;
+    }
+    .hero h1 {
+        font-size: 18px;
+    }
+    .rank .icon,
+    .quest .reward img {
+        display: none;
+    }
+    .quest {
+        gap: 6px;
+        padding: 11px 7px;
+    }
+    .tile {
+        width: 36px;
+        height: 40px;
+    }
+    .tile img {
+        width: 29px;
+    }
+    .quest h3 {
+        font-size: 14px;
+    }
+    .meta,
+    .quest .reward {
+        font-size: 10px;
+    }
+    .badges a {
+        font-size: 11px;
+    }
+    .filters {
+        gap: 3px;
+    }
+    .filters button {
+        padding: 5px 8px;
+    }
+}
+@media (max-width: 359px) {
+    nav .icon,
+    .meta span + span:before,
+    .meta span:first-child i,
+    .primary .icon {
+        display: none;
+    }
+    .xp {
+        width: 69%;
+    }
+    .quest .tile {
+        display: none;
+    }
+    .quest {
+        grid-template-columns: 0 minmax(0, 1fr) auto auto;
+    }
+    .hero h1 {
+        font-size: 16px;
+    }
+    .remaining {
+        font-size: 10px;
+    }
+    .primary {
+        padding: 0 6px;
+    }
+    .heading h2 {
+        font-size: 16px;
+    }
+}
+@media (max-width: 580px) {
+    .hero:before {
+        background-position: 85% center;
+        background-image:
+            linear-gradient(
+                90deg,
+                #211e44 0%,
+                #211d42ef 44%,
+                #211d42ab 73%,
+                #211d4260 88%,
+                transparent 100%
+            ),
+            url(/static/art/valley.png);
+    }
+    .amount,
+    .remaining {
+        text-shadow: 0 1px 4px #111126;
+    }
+    .remaining {
+        color: #e1dcf9;
+    }
+    .quest {
+        align-content: center;
+    }
+}

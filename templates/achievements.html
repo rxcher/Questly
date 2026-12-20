@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% load quest_ui %}
+{% block title %}Достижения{% endblock %}
+{% block content %}
+<section class="subpage">
+    <h1>Достижения</h1>
+    <p class="muted">Всего {{ stats.total }} XP · Уровень {{ stats.level }} · {{ stats.rank }} · За неделю {{ stats.weekly }} XP</p>
+    <div class="collection">
+        {% for art,name,desc,value,goal in badges %}
+        <article class="panel medal {% if value < goal %}locked{% endif %}" id="{{ art }}">
+            <img src="/static/art/{{ art }}.png" alt=""><h3>{{ name }}</h3>
+            <p class="muted">{{ desc }}</p>
+            <div class="track"><div style="width:{% if value >= goal %}100{% else %}{% widthratio value goal 100 %}{% endif %}%"></div></div>
+            <strong>{% if value >= goal %}Получено{% else %}{{ value }} / {{ goal }}{% endif %}</strong>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

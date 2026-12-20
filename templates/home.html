@@ -1,0 +1,110 @@
+{% extends "layout.html" %}
+{% load quest_ui %}
+{% block title %}Мои квесты{% endblock %}
+{% block content %}
+<section class="hero" data-level="{{ stats.level }}" data-day="{{ day }}" data-zone="{{ zone }}">
+    <div class="knight"><img src="/static/art/knight.png" alt="Пиксельный рыцарь"></div>
+    <div class="xp">
+        <div class="level"><h1>Уровень {{ stats.level }}</h1><span class="rank">{% icon "shield" %}{{ stats.rank }}</span></div>
+        <div class="amount"><span>Опыт</span><span><b>{{ stats.current }}</b> / {{ stats.target }} XP</span></div>
+        <div class="track"><div style="width:{% widthratio stats.current stats.target 100 %}%"></div></div>
+        <div class="remaining">До следующего уровня <b>{{ stats.remaining }} XP</b></div>
+    </div>
+</section>
+<div class="columns">
+    <section class="board">
+        <div class="heading">
+            <h2>Квесты на сегодня</h2>
+            <button class="primary" data-create>{% icon "plus" %}Новый квест</button>
+        </div>
+        <div class="filters" aria-label="Фильтр квестов">
+            <button data-filter="all" aria-pressed="true">Все <span>{{ quests|length }}</span></button>
+            <button data-filter="open" aria-pressed="false">Активные</button>
+            <button data-filter="done" aria-pressed="false">Выполненные</button>
+        </div>
+        <div class="list">
+            {% for quest in quests %}
+            <article class="quest panel {{ quest.done|yesno:'done,' }}" data-id="{{ quest.id }}" data-state="{{ quest.done|yesno:'done,open' }}">
+                <div class="tile {{ quest.icon }}"><img src="/static/art/{{ quest.icon }}.png" alt=""></div>
+                <div class="quest-info">
+                    <h3>{{ quest.title }}</h3>
+                    <div class="meta">
+                        <span class="{{ quest.difficulty }}"><i></i>{{ quest.label }}</span>
+                        <span title="Серия выполнений">{% icon "flame" %}{{ quest.streak|days }}</span>
+                    </div>
+                </div>
+                <span class="reward"><img src="/static/art/bolt.png" alt="">+{{ quest.points }} XP</span>
+                <button class="toggle" aria-pressed="{{ quest.done|yesno:'true,false' }}" aria-label="{{ quest.done|yesno:'Отменить,Выполнить' }} «{{ quest.title }}»">{% icon "check" %}</button>
+                <details>
+                    <summary aria-label="Действия с квестом">{% icon "ellipsis-vertical" %}</summary>
+                    <div class="menu">
+                        <button data-edit="{{ quest|editor }}">{% icon "pencil" %}Изменить</button>
+                        <button data-archive>{% icon "archive" %}В архив</button>
+                    </div>
+                </details>
+            </article>
+            {% endfor %}
+            <div id="empty" class="panel empty" hidden><img src="/static/art/sword.png" alt=""><h3></h3><p></p></div>
+        </div>
+    </section>
+    <aside>
+        <section class="panel progress">
+            <h3>Прогресс дня</h3>
+            <div class="summary">
+                <div class="ring" style="--p:{{ stats.percent }}%"><b>{{ stats.percent }}%</b></div>
+                <div>
+                    <div class="fraction"><b>{{ stats.completed }}</b> из {{ stats.count }}</div>
+                    <div class="muted">квестов выполнено</div>
+                    <div class="reward"><img src="/static/art/bolt.png" alt="">+{{ stats.earned }} XP сегодня</div>
+                </div>
+            </div>
+            <div class="week">
+                {% for d in week %}
+                <div class="{{ d.today|yesno:'today,' }}" title="{{ d.date }} · {{ d.xp }} XP"><span>{{ d.label }}</span><div class="{{ d.active|yesno:'active,' }}">{% if d.active %}{% icon "check" %}{% endif %}</div></div>
+                {% endfor %}
+            </div>
+        </section>
+        <section class="panel awards">
+            <div class="heading"><h3>Достижения</h3><a href="/achievements">Все {% icon "chevron-right" %}</a></div>
+            <div class="badges">
+                {% for art,name,desc,value,goal in badges|slice:":3" %}
+                <a href="/achievements#{{ art }}" class="{% if value < goal %}locked{% endif %}" title="{{ desc }}"><img src="/static/art/{{ art }}.png" alt="">{{ name }}</a>
+                {% endfor %}
+            </div>
+        </section>
+        {% if user.demo %}
+        <div class="demo">Вы в деморежиме. <a href="/register">Создать аккаунт</a> · <a href="/login">Войти</a></div>
+        {% endif %}
+    </aside>
+</div>
+<dialog id="editor">
+    <form id="quest-form">
+        <div class="heading"><h2>Новый квест</h2><button type="button" data-close aria-label="Закрыть">{% icon "x" %}</button></div>
+        <label>Название<input required name="title" maxlength="80" placeholder="Например, пройти 8 000 шагов" autocomplete="off" autofocus></label>
+        <fieldset><legend>Значок</legend>
+            <div class="icons">
+                {% for id,name in icons %}
+                <label title="{{ name }}"><input type="radio" name="icon" value="{{ id }}" {% if forloop.first %}checked{% endif %}><img src="/static/art/{{ id }}.png" alt="{{ name }}"></label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <fieldset><legend>Сложность</legend>
+            <div class="difficulty">
+                {% for id,name,reward in difficulties %}
+                <label class="{{ id }}"><input type="radio" name="difficulty" value="{{ id }}" {% if id == 'medium' %}checked{% endif %}><span><i></i>{{ name }}</span>+{{ reward }} XP</label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <fieldset><legend>Теги <small>по желанию</small></legend>
+            <div class="tags">
+                {% for tag in tags %}
+                <label><input type="checkbox" value="{{ tag.id }}" name="tags">{{ tag.name }}</label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <div class="muted">Квест повторяется каждый день. Опыт начисляется один раз в день.</div>
+        <div class="error" role="alert"></div>
+        <button class="primary" type="submit">Создать квест</button>
+    </form>
+</dialog>
+{% endblock %}

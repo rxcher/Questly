@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% load quest_ui %}
+{% block title %}{{ register|yesno:'Регистрация,Вход' }}{% endblock %}
+{% block content %}
+<div class="auth panel">
+    <div class="scene"></div>
+    <form method="post" action="{{ register|yesno:'/register,/login' }}">
+        {% csrf_token %}
+        <h2>{{ register|yesno:'Новый герой,Вход в Questly' }}</h2>
+        {% if register %}
+        <div class="muted">Начните с первого уровня. Данные из деморежима не переносятся.</div>
+        <label>Имя<input required name="name" maxlength="32" value="{{ form.name.value|default:'' }}" autocomplete="name"></label>
+        {% endif %}
+        <label>Электронная почта<input required type="email" name="email" value="{{ form.email.value|default:'' }}" autocomplete="email"></label>
+        <label>Пароль<input required type="password" minlength="8" maxlength="128" name="password" placeholder="Не менее 8 символов" autocomplete="{{ register|yesno:'new-password,current-password' }}"></label>
+        {% if form.errors %}<div class="error">{{ form.errors }}</div>{% endif %}
+        <button class="primary">{{ register|yesno:'Зарегистрироваться,Войти' }}</button>
+        <div class="heading">
+            <a href="{{ register|yesno:'/login,/register' }}">{{ register|yesno:'Уже есть аккаунт,Регистрация' }}</a>
+            <a href="/">{{ user.is_authenticated|yesno:'К квестам,Деморежим' }}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
