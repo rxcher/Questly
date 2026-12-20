@@ -218,3 +218,17 @@ def test_weekly_goal(client, user):
         Completion.objects.create(quest=user.quests.create(**DATA))
     stats = dashboard.build(user)['stats']
     assert (stats['goal'], stats['active_days']) == (3, 1)
+
+
+@pytest.mark.django_db
+def test_tags_in_one_query(django_assert_num_queries):
+    from .serializers import QuestSerializer
+
+    ids = list(Tag.objects.values_list('id', flat=True))
+    for n in (1, 6):
+        serializer = QuestSerializer(data={**DATA, 'tags': ids[:n]})
+        with django_assert_num_queries(1):
+            assert serializer.is_valid(), serializer.errors
+        assert len(serializer.validated_data['tags']) == n
+    for bad in ([ids[0], ids[0]], [max(ids)+1], ids + [10]):
+        assert not QuestSerializer(data={**DATA, 'tags': bad}).is_valid()
