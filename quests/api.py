@@ -105,7 +105,9 @@ class Check(OwnedQuestMixin, APIView):
 
 class FeedAPI(APIView):
     def get(self, request):
-        page, archive = journal(request.user, request.query_params.get('page'))
+        page, archive = journal(
+            request.user, request.query_params.get('page'), request.query_params.get('filter') == 'xp'
+        )
         return Response({
             'events': {'current_page': page.number, 'has_more': page.has_next(),
                        'data': list(page.object_list.values('id', 'title', 'action', 'change', 'created_at'))},

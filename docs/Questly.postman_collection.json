@@ -162,7 +162,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"title\": \"\",\n  \"icon\": \"leaf\",\n  \"difficulty\": \"medium\",\n  \"tags\": [\n    1,\n    3\n  ]\n}",
+          "raw": "{\n  \"title\": \"\",\n  \"icon\": \"leaf\",\n  \"difficulty\": \"medium\",\n  \"tags\": []\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -203,7 +203,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"title\": \"Утренняя прогулка\",\n  \"icon\": \"leaf\",\n  \"difficulty\": \"medium\",\n  \"tags\": [\n    1,\n    3\n  ]\n}",
+          "raw": "{\n  \"title\": \"Утренняя прогулка\",\n  \"icon\": \"leaf\",\n  \"difficulty\": \"medium\",\n  \"tags\": []\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -219,6 +219,35 @@
             "exec": [
               "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
               "pm.collectionVariables.set(\"questId\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Просмотр квеста",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/quests/{{questId}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Средний квест стоит 25 XP\",()=>pm.expect(pm.response.json().reward).to.eql(25));"
             ]
           }
         }
@@ -302,7 +331,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"title\": \"Утренняя прогулка\",\n  \"icon\": \"leaf\",\n  \"difficulty\": \"hard\",\n  \"tags\": [\n    1,\n    3\n  ]\n}",
+          "raw": "{\n  \"title\": \"Утренняя прогулка\",\n  \"icon\": \"leaf\",\n  \"difficulty\": \"hard\",\n  \"tags\": []\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -381,6 +410,35 @@
       ]
     },
     {
+      "name": "Только изменения опыта",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/feed?filter=xp",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Две операции, в сумме ноль\",()=>pm.expect(pm.response.json().events.data.map(e=>e.change)).to.eql([-25,25]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "В архив",
       "request": {
         "method": "DELETE",
@@ -403,6 +461,34 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Архив скрывает квест",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/quests/{{questId}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
             ]
           }
         }
@@ -460,6 +546,35 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Проверка восстановления",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/quests/{{questId}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Сохранена новая сложность\",()=>pm.expect(pm.response.json().difficulty).to.eql(\"hard\"));"
             ]
           }
         }

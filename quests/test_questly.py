@@ -301,3 +301,18 @@ def test_export_gate(client, user):
     assert result.status_code == 200
     assert result.json()['stats']['total'] == 50
     assert len(result.json()['completions']) == 1
+
+
+def test_api_journal_and_detail(api, user):
+    response = api.post('/api/quests', DATA, format='json')
+    path = '/api/quests/' + str(response.json()['id'])
+    assert api.get(path).json()['title'] == 'Читать книгу'
+    api.post(path + '/check')
+    feed = api.get('/api/feed?filter=xp').json()
+    assert [entry['change'] for entry in feed['events']['data']] == [50]
+    assert api.get('/api/quests').json()['stats']['goal'] == user.weekly_goal
+
+
+def test_anonymous_api_cannot_create_quests(db):
+    assert APIClient().post('/api/quests', DATA).status_code == 401
+    assert Quest.objects.count() == 0
